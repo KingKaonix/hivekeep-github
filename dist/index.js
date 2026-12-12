@@ -4025,13 +4025,69 @@ var require_dist_node12 = __commonJS({
 });
 
 // src/index.ts
-var import_rest = __toESM(require_dist_node12(), 1);
 import { tool, z } from "@hivekeep/sdk";
+
+// src/services/github.ts
+var import_rest = __toESM(require_dist_node12(), 1);
 function getOctokit(context) {
   const token = context.secrets?.GITHUB_TOKEN || process.env.GITHUB_TOKEN;
+  if (!token) {
+    throw new Error("GitHub token not provided in vault secrets or environment.");
+  }
   return new import_rest.Octokit({ auth: token });
 }
+
+// src/services/worktree.ts
+import { execSync } from "node:child_process";
+import { existsSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+var GitWorktreeManager = class {
+  constructor(repoRoot, workspacesDir) {
+    this.repoRoot = repoRoot;
+    this.workspacesDir = workspacesDir;
+    if (!existsSync(workspacesDir)) {
+      mkdirSync(workspacesDir, { recursive: true });
+    }
+  }
+  createAgentWorktree(agentId, baseBranch = "master") {
+    const worktreePath = join(this.workspacesDir, `agent-${agentId}`);
+    if (existsSync(worktreePath)) {
+      return worktreePath;
+    }
+    const branchName = `agent-work-${agentId}-${Date.now()}`;
+    try {
+      execSync(`git worktree add -b ${branchName} ${worktreePath} ${baseBranch}`, {
+        cwd: this.repoRoot,
+        stdio: "inherit"
+      });
+    } catch (e) {
+      execSync(`git worktree add ${worktreePath} ${baseBranch}`, {
+        cwd: this.repoRoot,
+        stdio: "inherit"
+      });
+    }
+    return worktreePath;
+  }
+  removeAgentWorktree(agentId) {
+    const worktreePath = join(this.workspacesDir, `agent-${agentId}`);
+    if (existsSync(worktreePath)) {
+      try {
+        execSync(`git worktree remove --force ${worktreePath}`, {
+          cwd: this.repoRoot,
+          stdio: "inherit"
+        });
+      } catch (e) {
+      }
+    }
+  }
+};
+
+// src/index.ts
+import { join as join2 } from "node:path";
 function githubPlugin(ctx) {
+  const repoRoot = process.cwd();
+  const workspacesDir = join2(repoRoot, ".git", "workspaces");
+  const worktreeManager = new GitWorktreeManager(repoRoot, workspacesDir);
   return {
     tools: {
       github_repos: {
@@ -4171,10 +4227,31 @@ function githubPlugin(ctx) {
             return { success: false, error: "Invalid action" };
           }
         })
+      },
+      github_worktree: {
+        availability: ["main", "sub-agent"],
+        label: "Agent Git Worktree",
+        create: () => tool({
+          description: "Provision or remove an isolated Git worktree for an agent workspace",
+          inputSchema: z.object({
+            action: z.enum(["create", "remove"]).describe("Worktree action"),
+            agentId: z.string().describe("Unique agent ID"),
+            baseBranch: z.string().optional().describe("Base branch for worktree")
+          }),
+          execute: async ({ action, agentId, baseBranch }) => {
+            if (action === "create") {
+              const path = worktreeManager.createAgentWorktree(agentId, baseBranch || "master");
+              return { success: true, worktreePath: path };
+            } else {
+              worktreeManager.removeAgentWorktree(agentId);
+              return { success: true, message: `Worktree for agent ${agentId} removed.` };
+            }
+          }
+        })
       }
     },
     async activate() {
-      ctx.log.info("hivekeep-github plugin activated");
+      ctx.log.info("hivekeep-github plugin activated with native worktree support");
     },
     async deactivate() {
       ctx.log.info("hivekeep-github plugin deactivated");

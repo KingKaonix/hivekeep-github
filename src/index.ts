@@ -1,12 +1,13 @@
 import { tool, z, type PluginContext, type PluginExports } from '@hivekeep/sdk'
-import { Octokit } from '@octokit/rest'
-
-function getOctokit(context: any) {
-  const token = context.secrets?.GITHUB_TOKEN || process.env.GITHUB_TOKEN;
-  return new Octokit({ auth: token });
-}
+import { getOctokit } from './services/github.ts'
+import { GitWorktreeManager } from './services/worktree.ts'
+import { join } from 'node:path'
 
 export default function githubPlugin(ctx: PluginContext): PluginExports {
+  const repoRoot = process.cwd();
+  const workspacesDir = join(repoRoot, '.git', 'workspaces');
+  const worktreeManager = new GitWorktreeManager(repoRoot, workspacesDir);
+
   return {
     tools: {
       github_repos: {
@@ -153,9 +154,31 @@ export default function githubPlugin(ctx: PluginContext): PluginExports {
             },
           }),
       },
+      github_worktree: {
+        availability: ['main', 'sub-agent'],
+        label: 'Agent Git Worktree',
+        create: () =>
+          tool({
+            description: 'Provision or remove an isolated Git worktree for an agent workspace',
+            inputSchema: z.object({
+              action: z.enum(['create', 'remove']).describe('Worktree action'),
+              agentId: z.string().describe('Unique agent ID'),
+              baseBranch: z.string().optional().describe('Base branch for worktree'),
+            }),
+            execute: async ({ action, agentId, baseBranch }) => {
+              if (action === 'create') {
+                const path = worktreeManager.createAgentWorktree(agentId, baseBranch || 'master');
+                return { success: true, worktreePath: path };
+              } else {
+                worktreeManager.removeAgentWorktree(agentId);
+                return { success: true, message: `Worktree for agent ${agentId} removed.` };
+              }
+            },
+          }),
+      },
     },
     async activate() {
-      ctx.log.info('hivekeep-github plugin activated');
+      ctx.log.info('hivekeep-github plugin activated with native worktree support');
     },
     async deactivate() {
       ctx.log.info('hivekeep-github plugin deactivated');
