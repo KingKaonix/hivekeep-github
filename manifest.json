@@ -2,10 +2,7 @@
   "id": "hivekeep-github",
   "name": "GitHub Integration",
   "version": "1.0.0",
-  "description": "Bi-directional issue sync, PR monitoring, and markdown commit support.",
+  "description": "Full GitHub support for Hivekeep: manage repositories, issues, pull requests, actions CI/CD, commits, and gists.",
   "main": "dist/index.js",
-  "permissions": ["repo", "issues:read", "issues:write", "webhooks"],
-  "ui": {
-    "sidebar": "src/ui/GithubWidget.tsx"
-  }
+  "permissions": ["storage", "agents", "vault", "http:api.github.com", "http:github.com"]
 }
