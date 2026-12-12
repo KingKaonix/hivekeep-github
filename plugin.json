@@ -6,7 +6,7 @@
   "description": "Full GitHub support for Hivekeep: manage repositories, issues, pull requests, actions CI/CD, commits, and gists.",
   "author": "KingKaonix",
   "license": "MIT",
-  "main": "dist/index.js",
+  "main": "index.ts",
   "hivekeep": ">=0.0.0",
   "icon": "🐙",
   "permissions": ["storage", "agents", "vault", "http:api.github.com", "http:github.com"],

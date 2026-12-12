@@ -2,10 +2,7 @@
   "name": "hivekeep-github",
   "version": "1.0.0",
   "description": "Full GitHub support for Hivekeep",
-  "main": "dist/index.js",
-  "scripts": {
-    "build": "esbuild src/index.ts --bundle --platform=node --external:@hivekeep/sdk --outfile=dist/index.js"
-  },
+  "main": "index.ts",
   "dependencies": {
     "@octokit/rest": "^20.0.0"
   },
@@ -15,7 +12,6 @@
   "devDependencies": {
     "@hivekeep/sdk": "^1.0.0",
     "@types/react": "^18.0.0",
-    "esbuild": "^0.19.0",
     "typescript": "^5.0.0"
   }
 }
