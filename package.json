@@ -8,17 +8,16 @@
     ".": "./dist/index.js"
   },
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --external:@hivekeep/sdk --outfile=dist/index.js",
-    "test": "bun test"
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --external:@hivekeep/sdk --outfile=dist/index.js"
   },
   "dependencies": {
     "@octokit/rest": "^20.0.0"
   },
   "peerDependencies": {
-    "@hivekeep/sdk": "^1.0.0"
+    "@hivekeep/sdk": "*"
   },
   "devDependencies": {
-    "@hivekeep/sdk": "^1.0.0",
+    "@hivekeep/sdk": "*",
     "@types/react": "^18.0.0",
     "esbuild": "^0.19.0",
     "typescript": "^5.0.0"
