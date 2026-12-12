@@ -4036,7 +4036,7 @@ __export(src_exports, {
 });
 module.exports = __toCommonJS(src_exports);
 var import_sdk = require("@hivekeep/sdk");
-var import_rest = __toESM(require_dist_node12());
+var import_rest = __toESM(require_dist_node12(), 1);
 function getOctokit(context) {
   const token = context.secrets?.GITHUB_TOKEN || process.env.GITHUB_TOKEN;
   return new import_rest.Octokit({ auth: token });
