@@ -1,6 +1,7 @@
 {
   "name": "hivekeep-github",
   "version": "1.0.0",
+  "type": "module",
   "description": "Full GitHub support for Hivekeep",
   "main": "index.ts",
   "dependencies": {
