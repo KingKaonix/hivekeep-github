@@ -9,6 +9,6 @@
   "main": "dist/index.js",
   "hivekeep": ">=0.0.0",
   "icon": "🐙",
-  "permissions": ["storage", "agents", "secrets:GITHUB_TOKEN", "http:api.github.com"],
+  "permissions": ["storage", "agents", "vault", "http:api.github.com", "http:github.com"],
   "tags": ["github", "git", "repositories", "issues", "pull-requests", "ci-cd"]
 }
