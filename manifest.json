@@ -1,0 +1,11 @@
+{
+  "id": "hivekeep-github",
+  "name": "GitHub Integration",
+  "version": "1.0.0",
+  "description": "Bi-directional issue sync, PR monitoring, and markdown commit support.",
+  "main": "dist/index.js",
+  "permissions": ["repo", "issues:read", "issues:write", "webhooks"],
+  "ui": {
+    "sidebar": "src/ui/GithubWidget.tsx"
+  }
+}
