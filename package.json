@@ -5,7 +5,7 @@
   "description": "Full GitHub support for Hivekeep",
   "main": "dist/index.js",
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --platform=node --external:@hivekeep/sdk --outfile=dist/index.js"
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --external:@hivekeep/sdk --outfile=dist/index.js"
   },
   "dependencies": {
     "@octokit/rest": "^20.0.0"

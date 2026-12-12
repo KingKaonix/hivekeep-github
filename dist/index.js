@@ -7,10 +7,6 @@ var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
-var __export = (target, all) => {
-  for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
-};
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
     for (let key of __getOwnPropNames(from))
@@ -27,13 +23,12 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
 // node_modules/universal-user-agent/dist-node/index.js
 var require_dist_node = __commonJS({
-  "node_modules/universal-user-agent/dist-node/index.js"(exports2) {
+  "node_modules/universal-user-agent/dist-node/index.js"(exports) {
     "use strict";
-    Object.defineProperty(exports2, "__esModule", { value: true });
+    Object.defineProperty(exports, "__esModule", { value: true });
     function getUserAgent() {
       if (typeof navigator === "object" && "userAgent" in navigator) {
         return navigator.userAgent;
@@ -43,14 +38,14 @@ var require_dist_node = __commonJS({
       }
       return "<environment undetectable>";
     }
-    exports2.getUserAgent = getUserAgent;
+    exports.getUserAgent = getUserAgent;
   }
 });
 
 // node_modules/before-after-hook/lib/register.js
 var require_register = __commonJS({
-  "node_modules/before-after-hook/lib/register.js"(exports2, module2) {
-    module2.exports = register;
+  "node_modules/before-after-hook/lib/register.js"(exports, module) {
+    module.exports = register;
     function register(state, name, method, options) {
       if (typeof method !== "function") {
         throw new Error("method for before hook must be a function");
@@ -77,8 +72,8 @@ var require_register = __commonJS({
 
 // node_modules/before-after-hook/lib/add.js
 var require_add = __commonJS({
-  "node_modules/before-after-hook/lib/add.js"(exports2, module2) {
-    module2.exports = addHook;
+  "node_modules/before-after-hook/lib/add.js"(exports, module) {
+    module.exports = addHook;
     function addHook(state, kind, name, hook) {
       var orig = hook;
       if (!state.registry[name]) {
@@ -117,8 +112,8 @@ var require_add = __commonJS({
 
 // node_modules/before-after-hook/lib/remove.js
 var require_remove = __commonJS({
-  "node_modules/before-after-hook/lib/remove.js"(exports2, module2) {
-    module2.exports = removeHook;
+  "node_modules/before-after-hook/lib/remove.js"(exports, module) {
+    module.exports = removeHook;
     function removeHook(state, name, method) {
       if (!state.registry[name]) {
         return;
@@ -136,7 +131,7 @@ var require_remove = __commonJS({
 
 // node_modules/before-after-hook/index.js
 var require_before_after_hook = __commonJS({
-  "node_modules/before-after-hook/index.js"(exports2, module2) {
+  "node_modules/before-after-hook/index.js"(exports, module) {
     var register = require_register();
     var addHook = require_add();
     var removeHook = require_remove();
@@ -183,22 +178,22 @@ var require_before_after_hook = __commonJS({
     }
     Hook.Singular = HookSingular.bind();
     Hook.Collection = HookCollection.bind();
-    module2.exports = Hook;
-    module2.exports.Hook = Hook;
-    module2.exports.Singular = Hook.Singular;
-    module2.exports.Collection = Hook.Collection;
+    module.exports = Hook;
+    module.exports.Hook = Hook;
+    module.exports.Singular = Hook.Singular;
+    module.exports.Collection = Hook.Collection;
   }
 });
 
 // node_modules/@octokit/endpoint/dist-node/index.js
 var require_dist_node2 = __commonJS({
-  "node_modules/@octokit/endpoint/dist-node/index.js"(exports2, module2) {
+  "node_modules/@octokit/endpoint/dist-node/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
     var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
+    var __export = (target, all) => {
       for (var name in all)
         __defProp2(target, name, { get: all[name], enumerable: true });
     };
@@ -210,12 +205,12 @@ var require_dist_node2 = __commonJS({
       }
       return to;
     };
-    var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
+    var __toCommonJS = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
     var dist_src_exports = {};
-    __export2(dist_src_exports, {
+    __export(dist_src_exports, {
       endpoint: () => endpoint
     });
-    module2.exports = __toCommonJS2(dist_src_exports);
+    module.exports = __toCommonJS(dist_src_exports);
     var import_universal_user_agent = require_dist_node();
     var VERSION = "9.0.6";
     var userAgent = `octokit-endpoint.js/${VERSION} ${(0, import_universal_user_agent.getUserAgent)()}`;
@@ -538,9 +533,9 @@ var require_dist_node2 = __commonJS({
 
 // node_modules/deprecation/dist-node/index.js
 var require_dist_node3 = __commonJS({
-  "node_modules/deprecation/dist-node/index.js"(exports2) {
+  "node_modules/deprecation/dist-node/index.js"(exports) {
     "use strict";
-    Object.defineProperty(exports2, "__esModule", { value: true });
+    Object.defineProperty(exports, "__esModule", { value: true });
     var Deprecation = class extends Error {
       constructor(message) {
         super(message);
@@ -550,14 +545,14 @@ var require_dist_node3 = __commonJS({
         this.name = "Deprecation";
       }
     };
-    exports2.Deprecation = Deprecation;
+    exports.Deprecation = Deprecation;
   }
 });
 
 // node_modules/wrappy/wrappy.js
 var require_wrappy = __commonJS({
-  "node_modules/wrappy/wrappy.js"(exports2, module2) {
-    module2.exports = wrappy;
+  "node_modules/wrappy/wrappy.js"(exports, module) {
+    module.exports = wrappy;
     function wrappy(fn, cb) {
       if (fn && cb)
         return wrappy(fn)(cb);
@@ -587,10 +582,10 @@ var require_wrappy = __commonJS({
 
 // node_modules/once/once.js
 var require_once = __commonJS({
-  "node_modules/once/once.js"(exports2, module2) {
+  "node_modules/once/once.js"(exports, module) {
     var wrappy = require_wrappy();
-    module2.exports = wrappy(once);
-    module2.exports.strict = wrappy(onceStrict);
+    module.exports = wrappy(once);
+    module.exports.strict = wrappy(onceStrict);
     once.proto = once(function() {
       Object.defineProperty(Function.prototype, "once", {
         value: function() {
@@ -632,7 +627,7 @@ var require_once = __commonJS({
 
 // node_modules/@octokit/request-error/dist-node/index.js
 var require_dist_node4 = __commonJS({
-  "node_modules/@octokit/request-error/dist-node/index.js"(exports2, module2) {
+  "node_modules/@octokit/request-error/dist-node/index.js"(exports, module) {
     "use strict";
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
@@ -640,7 +635,7 @@ var require_dist_node4 = __commonJS({
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
     var __getProtoOf2 = Object.getPrototypeOf;
     var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
+    var __export = (target, all) => {
       for (var name in all)
         __defProp2(target, name, { get: all[name], enumerable: true });
     };
@@ -660,12 +655,12 @@ var require_dist_node4 = __commonJS({
       isNodeMode || !mod || !mod.__esModule ? __defProp2(target, "default", { value: mod, enumerable: true }) : target,
       mod
     ));
-    var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
+    var __toCommonJS = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
     var dist_src_exports = {};
-    __export2(dist_src_exports, {
+    __export(dist_src_exports, {
       RequestError: () => RequestError
     });
-    module2.exports = __toCommonJS2(dist_src_exports);
+    module.exports = __toCommonJS(dist_src_exports);
     var import_deprecation = require_dist_node3();
     var import_once = __toESM2(require_once());
     var logOnceCode = (0, import_once.default)((deprecation) => console.warn(deprecation));
@@ -724,13 +719,13 @@ var require_dist_node4 = __commonJS({
 
 // node_modules/@octokit/request/dist-node/index.js
 var require_dist_node5 = __commonJS({
-  "node_modules/@octokit/request/dist-node/index.js"(exports2, module2) {
+  "node_modules/@octokit/request/dist-node/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
     var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
+    var __export = (target, all) => {
       for (var name in all)
         __defProp2(target, name, { get: all[name], enumerable: true });
     };
@@ -742,12 +737,12 @@ var require_dist_node5 = __commonJS({
       }
       return to;
     };
-    var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
+    var __toCommonJS = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
     var dist_src_exports = {};
-    __export2(dist_src_exports, {
+    __export(dist_src_exports, {
       request: () => request
     });
-    module2.exports = __toCommonJS2(dist_src_exports);
+    module.exports = __toCommonJS(dist_src_exports);
     var import_endpoint = require_dist_node2();
     var import_universal_user_agent = require_dist_node();
     var VERSION = "8.4.1";
@@ -934,13 +929,13 @@ var require_dist_node5 = __commonJS({
 
 // node_modules/@octokit/graphql/dist-node/index.js
 var require_dist_node6 = __commonJS({
-  "node_modules/@octokit/graphql/dist-node/index.js"(exports2, module2) {
+  "node_modules/@octokit/graphql/dist-node/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
     var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
+    var __export = (target, all) => {
       for (var name in all)
         __defProp2(target, name, { get: all[name], enumerable: true });
     };
@@ -952,14 +947,14 @@ var require_dist_node6 = __commonJS({
       }
       return to;
     };
-    var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
+    var __toCommonJS = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
     var index_exports = {};
-    __export2(index_exports, {
+    __export(index_exports, {
       GraphqlResponseError: () => GraphqlResponseError,
       graphql: () => graphql2,
       withCustomRequest: () => withCustomRequest
     });
-    module2.exports = __toCommonJS2(index_exports);
+    module.exports = __toCommonJS(index_exports);
     var import_request3 = require_dist_node5();
     var import_universal_user_agent = require_dist_node();
     var VERSION = "7.1.1";
@@ -1072,13 +1067,13 @@ var require_dist_node6 = __commonJS({
 
 // node_modules/@octokit/auth-token/dist-node/index.js
 var require_dist_node7 = __commonJS({
-  "node_modules/@octokit/auth-token/dist-node/index.js"(exports2, module2) {
+  "node_modules/@octokit/auth-token/dist-node/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
     var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
+    var __export = (target, all) => {
       for (var name in all)
         __defProp2(target, name, { get: all[name], enumerable: true });
     };
@@ -1090,12 +1085,12 @@ var require_dist_node7 = __commonJS({
       }
       return to;
     };
-    var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
+    var __toCommonJS = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
     var dist_src_exports = {};
-    __export2(dist_src_exports, {
+    __export(dist_src_exports, {
       createTokenAuth: () => createTokenAuth
     });
-    module2.exports = __toCommonJS2(dist_src_exports);
+    module.exports = __toCommonJS(dist_src_exports);
     var REGEX_IS_INSTALLATION_LEGACY = /^v1\./;
     var REGEX_IS_INSTALLATION = /^ghs_/;
     var REGEX_IS_USER_TO_SERVER = /^ghu_/;
@@ -1143,13 +1138,13 @@ var require_dist_node7 = __commonJS({
 
 // node_modules/@octokit/core/dist-node/index.js
 var require_dist_node8 = __commonJS({
-  "node_modules/@octokit/core/dist-node/index.js"(exports2, module2) {
+  "node_modules/@octokit/core/dist-node/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
     var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
+    var __export = (target, all) => {
       for (var name in all)
         __defProp2(target, name, { get: all[name], enumerable: true });
     };
@@ -1161,12 +1156,12 @@ var require_dist_node8 = __commonJS({
       }
       return to;
     };
-    var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
+    var __toCommonJS = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
     var index_exports = {};
-    __export2(index_exports, {
+    __export(index_exports, {
       Octokit: () => Octokit2
     });
-    module2.exports = __toCommonJS2(index_exports);
+    module.exports = __toCommonJS(index_exports);
     var import_universal_user_agent = require_dist_node();
     var import_before_after_hook = require_before_after_hook();
     var import_request = require_dist_node5();
@@ -1309,13 +1304,13 @@ var require_dist_node8 = __commonJS({
 
 // node_modules/@octokit/plugin-request-log/dist-node/index.js
 var require_dist_node9 = __commonJS({
-  "node_modules/@octokit/plugin-request-log/dist-node/index.js"(exports2, module2) {
+  "node_modules/@octokit/plugin-request-log/dist-node/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
     var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
+    var __export = (target, all) => {
       for (var name in all)
         __defProp2(target, name, { get: all[name], enumerable: true });
     };
@@ -1327,12 +1322,12 @@ var require_dist_node9 = __commonJS({
       }
       return to;
     };
-    var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
+    var __toCommonJS = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
     var dist_src_exports = {};
-    __export2(dist_src_exports, {
+    __export(dist_src_exports, {
       requestLog: () => requestLog
     });
-    module2.exports = __toCommonJS2(dist_src_exports);
+    module.exports = __toCommonJS(dist_src_exports);
     var VERSION = "4.0.1";
     function requestLog(octokit) {
       octokit.hook.wrap("request", (request, options) => {
@@ -1359,13 +1354,13 @@ var require_dist_node9 = __commonJS({
 
 // node_modules/@octokit/plugin-paginate-rest/dist-node/index.js
 var require_dist_node10 = __commonJS({
-  "node_modules/@octokit/plugin-paginate-rest/dist-node/index.js"(exports2, module2) {
+  "node_modules/@octokit/plugin-paginate-rest/dist-node/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
     var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
+    var __export = (target, all) => {
       for (var name in all)
         __defProp2(target, name, { get: all[name], enumerable: true });
     };
@@ -1377,15 +1372,15 @@ var require_dist_node10 = __commonJS({
       }
       return to;
     };
-    var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
+    var __toCommonJS = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
     var index_exports = {};
-    __export2(index_exports, {
+    __export(index_exports, {
       composePaginateRest: () => composePaginateRest,
       isPaginatingEndpoint: () => isPaginatingEndpoint,
       paginateRest: () => paginateRest,
       paginatingEndpoints: () => paginatingEndpoints
     });
-    module2.exports = __toCommonJS2(index_exports);
+    module.exports = __toCommonJS(index_exports);
     var VERSION = "11.4.4-cjs.2";
     function normalizePaginatedListResponse(response) {
       if (!response.data) {
@@ -1757,13 +1752,13 @@ var require_dist_node10 = __commonJS({
 
 // node_modules/@octokit/plugin-rest-endpoint-methods/dist-node/index.js
 var require_dist_node11 = __commonJS({
-  "node_modules/@octokit/plugin-rest-endpoint-methods/dist-node/index.js"(exports2, module2) {
+  "node_modules/@octokit/plugin-rest-endpoint-methods/dist-node/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
     var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
+    var __export = (target, all) => {
       for (var name in all)
         __defProp2(target, name, { get: all[name], enumerable: true });
     };
@@ -1775,13 +1770,13 @@ var require_dist_node11 = __commonJS({
       }
       return to;
     };
-    var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
+    var __toCommonJS = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
     var index_exports = {};
-    __export2(index_exports, {
+    __export(index_exports, {
       legacyRestEndpointMethods: () => legacyRestEndpointMethods,
       restEndpointMethods: () => restEndpointMethods
     });
-    module2.exports = __toCommonJS2(index_exports);
+    module.exports = __toCommonJS(index_exports);
     var VERSION = "13.3.2-cjs.1";
     var Endpoints = {
       actions: {
@@ -3990,13 +3985,13 @@ var require_dist_node11 = __commonJS({
 
 // node_modules/@octokit/rest/dist-node/index.js
 var require_dist_node12 = __commonJS({
-  "node_modules/@octokit/rest/dist-node/index.js"(exports2, module2) {
+  "node_modules/@octokit/rest/dist-node/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
     var __hasOwnProp2 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
+    var __export = (target, all) => {
       for (var name in all)
         __defProp2(target, name, { get: all[name], enumerable: true });
     };
@@ -4008,12 +4003,12 @@ var require_dist_node12 = __commonJS({
       }
       return to;
     };
-    var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
+    var __toCommonJS = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
     var index_exports = {};
-    __export2(index_exports, {
+    __export(index_exports, {
       Octokit: () => Octokit2
     });
-    module2.exports = __toCommonJS2(index_exports);
+    module.exports = __toCommonJS(index_exports);
     var import_core = require_dist_node8();
     var import_plugin_request_log = require_dist_node9();
     var import_plugin_paginate_rest = require_dist_node10();
@@ -4030,13 +4025,8 @@ var require_dist_node12 = __commonJS({
 });
 
 // src/index.ts
-var src_exports = {};
-__export(src_exports, {
-  default: () => githubPlugin
-});
-module.exports = __toCommonJS(src_exports);
-var import_sdk = require("@hivekeep/sdk");
 var import_rest = __toESM(require_dist_node12(), 1);
+import { tool, z } from "@hivekeep/sdk";
 function getOctokit(context) {
   const token = context.secrets?.GITHUB_TOKEN || process.env.GITHUB_TOKEN;
   return new import_rest.Octokit({ auth: token });
@@ -4047,12 +4037,12 @@ function githubPlugin(ctx) {
       github_repos: {
         availability: ["main", "sub-agent"],
         label: "GitHub Repositories",
-        create: () => (0, import_sdk.tool)({
+        create: () => tool({
           description: "List or inspect GitHub repositories",
-          inputSchema: import_sdk.z.object({
-            action: import_sdk.z.enum(["list", "get"]).describe("Action to perform"),
-            owner: import_sdk.z.string().optional().describe("Repository owner"),
-            repo: import_sdk.z.string().optional().describe("Repository name")
+          inputSchema: z.object({
+            action: z.enum(["list", "get"]).describe("Action to perform"),
+            owner: z.string().optional().describe("Repository owner"),
+            repo: z.string().optional().describe("Repository name")
           }),
           execute: async ({ action, owner, repo }) => {
             const octokit = getOctokit(ctx);
@@ -4070,15 +4060,15 @@ function githubPlugin(ctx) {
       github_issues: {
         availability: ["main", "sub-agent"],
         label: "GitHub Issues",
-        create: () => (0, import_sdk.tool)({
+        create: () => tool({
           description: "List or create GitHub issues",
-          inputSchema: import_sdk.z.object({
-            action: import_sdk.z.enum(["list", "create"]).describe("Action to perform"),
-            owner: import_sdk.z.string().describe("Repository owner"),
-            repo: import_sdk.z.string().describe("Repository name"),
-            title: import_sdk.z.string().optional().describe("Issue title"),
-            body: import_sdk.z.string().optional().describe("Issue body"),
-            state: import_sdk.z.string().optional().describe("Issue state")
+          inputSchema: z.object({
+            action: z.enum(["list", "create"]).describe("Action to perform"),
+            owner: z.string().describe("Repository owner"),
+            repo: z.string().describe("Repository name"),
+            title: z.string().optional().describe("Issue title"),
+            body: z.string().optional().describe("Issue body"),
+            state: z.string().optional().describe("Issue state")
           }),
           execute: async ({ action, owner, repo, title, body, state }) => {
             const octokit = getOctokit(ctx);
@@ -4096,14 +4086,14 @@ function githubPlugin(ctx) {
       github_pulls: {
         availability: ["main", "sub-agent"],
         label: "GitHub Pull Requests",
-        create: () => (0, import_sdk.tool)({
+        create: () => tool({
           description: "List or get GitHub pull requests",
-          inputSchema: import_sdk.z.object({
-            action: import_sdk.z.enum(["list", "get"]).describe("Action to perform"),
-            owner: import_sdk.z.string().describe("Repository owner"),
-            repo: import_sdk.z.string().describe("Repository name"),
-            pull_number: import_sdk.z.number().optional().describe("Pull request number"),
-            state: import_sdk.z.string().optional().describe("Pull request state")
+          inputSchema: z.object({
+            action: z.enum(["list", "get"]).describe("Action to perform"),
+            owner: z.string().describe("Repository owner"),
+            repo: z.string().describe("Repository name"),
+            pull_number: z.number().optional().describe("Pull request number"),
+            state: z.string().optional().describe("Pull request state")
           }),
           execute: async ({ action, owner, repo, pull_number, state }) => {
             const octokit = getOctokit(ctx);
@@ -4121,13 +4111,13 @@ function githubPlugin(ctx) {
       github_actions: {
         availability: ["main", "sub-agent"],
         label: "GitHub Actions",
-        create: () => (0, import_sdk.tool)({
+        create: () => tool({
           description: "List GitHub workflows and runs",
-          inputSchema: import_sdk.z.object({
-            action: import_sdk.z.enum(["list_workflows", "list_runs"]).describe("Action to perform"),
-            owner: import_sdk.z.string().describe("Repository owner"),
-            repo: import_sdk.z.string().describe("Repository name"),
-            workflow_id: import_sdk.z.union([import_sdk.z.string(), import_sdk.z.number()]).optional().describe("Workflow ID or filename")
+          inputSchema: z.object({
+            action: z.enum(["list_workflows", "list_runs"]).describe("Action to perform"),
+            owner: z.string().describe("Repository owner"),
+            repo: z.string().describe("Repository name"),
+            workflow_id: z.union([z.string(), z.number()]).optional().describe("Workflow ID or filename")
           }),
           execute: async ({ action, owner, repo, workflow_id }) => {
             const octokit = getOctokit(ctx);
@@ -4145,13 +4135,13 @@ function githubPlugin(ctx) {
       github_commits: {
         availability: ["main", "sub-agent"],
         label: "GitHub Commits",
-        create: () => (0, import_sdk.tool)({
+        create: () => tool({
           description: "List repository commits",
-          inputSchema: import_sdk.z.object({
-            action: import_sdk.z.literal("list").describe("Action to perform"),
-            owner: import_sdk.z.string().describe("Repository owner"),
-            repo: import_sdk.z.string().describe("Repository name"),
-            ref: import_sdk.z.string().optional().describe("Branch or commit ref")
+          inputSchema: z.object({
+            action: z.literal("list").describe("Action to perform"),
+            owner: z.string().describe("Repository owner"),
+            repo: z.string().describe("Repository name"),
+            ref: z.string().optional().describe("Branch or commit ref")
           }),
           execute: async ({ action, owner, repo, ref }) => {
             const octokit = getOctokit(ctx);
@@ -4166,11 +4156,11 @@ function githubPlugin(ctx) {
       github_gists: {
         availability: ["main", "sub-agent"],
         label: "GitHub Gists",
-        create: () => (0, import_sdk.tool)({
+        create: () => tool({
           description: "List user gists",
-          inputSchema: import_sdk.z.object({
-            action: import_sdk.z.literal("list").describe("Action to perform"),
-            gist_id: import_sdk.z.string().optional().describe("Gist ID")
+          inputSchema: z.object({
+            action: z.literal("list").describe("Action to perform"),
+            gist_id: z.string().optional().describe("Gist ID")
           }),
           execute: async ({ action }) => {
             const octokit = getOctokit(ctx);
@@ -4191,3 +4181,6 @@ function githubPlugin(ctx) {
     }
   };
 }
+export {
+  githubPlugin as default
+};
